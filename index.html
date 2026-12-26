@@ -609,7 +609,7 @@ body.essay-modal-open{overflow:hidden}
         <div class="tool-grid">
           <button class="tool-card" type="button" data-nav="book">
             <span class="tool-icon" aria-hidden="true">複</span>
-            <span class="tool-copy"><b>错题本</b><small id="homeBookNote">不会、半懂、蒙对的题都在这里。</small></span>
+<span class="tool-copy"><b>错题本</b><small id="homeBookNote">不会、模糊、蒙对的题都在这里。</small></span>
             <span class="tool-arrow" aria-hidden="true">→</span>
           </button>
           <button class="tool-card" type="button" data-nav="stats">
@@ -659,7 +659,7 @@ body.essay-modal-open{overflow:hidden}
           <p class="startdesc" id="startDesc">全部来源 · 全部题型</p>
           <label class="switchrow"><input type="checkbox" id="shuffleBox"><span class="switch"></span><span>打乱题目顺序</span></label>
           <button class="btn btn-primary btnwide" type="button" id="startBtn">开始练习 <span aria-hidden="true">→</span></button>
-          <p class="summarytip">作答后可以看到正确答案、解析和参考译文，再用「不会 / 半懂 / 会」标记掌握程度。</p>
+<p class="summarytip">作答后可以看到正确答案、解析和参考译文。不会的题过3张再来，模糊的题过7张再来，会的题这一轮不再出现。</p>
         </aside>
       </div>
       <p class="practicefoot">题卡上会显示来源与题型。共 478 题 · 6 类题型 · 2 个来源。</p>
@@ -671,7 +671,7 @@ body.essay-modal-open{overflow:hidden}
       <div class="pagehead">
         <span class="kicker">错题本</span>
         <h1>把不会的，练到会。</h1>
-        <p>答错、查看答案或标记「不会」的题会自动收录；标记「半懂」的题也会留在这里。重做时选「会」，就会移出错题本。</p>
+<p>答错、查看答案或标记「不会」的题会自动收录；标记「模糊」的题也会留在这里。重做时选「会」，就会移出错题本。</p>
       </div>
       <div class="bookhead">
         <div class="bookfilter" id="bookFilter" aria-label="错题分类"></div>
@@ -738,11 +738,11 @@ body.essay-modal-open{overflow:hidden}
             <span class="guessnote">勾选后提交掌握程度，这一题会留在错题本里。</span>
           </div>
           <div class="rateblock" id="rateBlock" hidden>
-            <p class="ratehint"><span>做完后，给自己的掌握程度打个标记</span><span>数字键 1 / 2 / 3 也可以选</span></p>
+            <p class="ratehint"><span>不会的题3张后回来，模糊的题7张后回来，会的题本轮不再出现</span><span>数字键 1 / 2 / 3 也可以选</span></p>
             <div class="rategrid">
-              <button class="rate again" type="button" data-rate="again"><span class="rate-symbol" aria-hidden="true">✕</span><span class="rate-main"><b>不会</b><small>错题本</small></span><kbd>1</kbd></button>
-              <button class="rate half" type="button" data-rate="half"><span class="rate-symbol" aria-hidden="true">～</span><span class="rate-main"><b>半懂</b><small>晚点再来</small></span><kbd>2</kbd></button>
-              <button class="rate know" type="button" data-rate="know"><span class="rate-symbol" aria-hidden="true">✓</span><span class="rate-main"><b>会</b><small>下一题</small></span><kbd>3</kbd></button>
+              <button class="rate again" type="button" data-rate="again"><span class="rate-symbol" aria-hidden="true">✕</span><span class="rate-main"><b>不会</b><small>过3张再来</small></span><kbd>1</kbd></button>
+              <button class="rate half" type="button" data-rate="half"><span class="rate-symbol" aria-hidden="true">～</span><span class="rate-main"><b>模糊</b><small>过7张再来</small></span><kbd>2</kbd></button>
+              <button class="rate know" type="button" data-rate="know"><span class="rate-symbol" aria-hidden="true">✓</span><span class="rate-main"><b>会</b><small>这一轮不再出现</small></span><kbd>3</kbd></button>
             </div>
           </div>
         </article>
@@ -753,7 +753,7 @@ body.essay-modal-open{overflow:hidden}
         <p id="finishDesc"></p>
         <div class="fstats">
           <div class="fstat again"><b id="finAgain">0</b><span>不会</span></div>
-          <div class="fstat half"><b id="finHalf">0</b><span>半懂</span></div>
+          <div class="fstat half"><b id="finHalf">0</b><span>模糊</span></div>
           <div class="fstat know"><b id="finKnow">0</b><span>会</span></div>
         </div>
         <p class="booknote" id="finishBookNote"></p>
@@ -794,7 +794,7 @@ const CAT_META = [
   { key: "reading", name: "阅读理解", tag: "cat", glyph: "読", cls: "c-reading", small: "第2课阅读 · 第4课阅读" },
   { key: "writing", name: "写作题", tag: "cat", glyph: "作", cls: "c-writing", small: "原题库参考范文" }
 ];
-const RATE_LABEL = { wrong: "不会", half: "半懂", guess: "蒙对" };
+const RATE_LABEL = { wrong: "不会", half: "模糊", guess: "蒙对" };
 const RATE_TAG = { wrong: "wrong", half: "half", guess: "guess" };
 function sourceMeta(key) { return SOURCE_META.filter(function (x) { return x.key === key; })[0] || null; }
 function catMeta(key) { return CAT_META.filter(function (x) { return x.key === key; })[0] || null; }
@@ -844,7 +844,7 @@ function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.ad
 function updateBadges() {
   const n = bookCount();
   const badge = $("#navBookCount"); badge.textContent = String(n); badge.hidden = n === 0;
-  $("#homeBookNote").textContent = n ? "错题本里还有 " + n + " 题，回去再看一眼。" : "不会、半懂、蒙对的题都在这里。";
+  $("#homeBookNote").textContent = n ? "错题本里还有 " + n + " 题，回去再看一眼。" : "不会、模糊、蒙对的题都在这里。";
 }
 
 function filterItems(f) {
@@ -1188,17 +1188,21 @@ function buildWriting(it, area) {
 
 function applyRate(rate) {
   if (!S.session || $("#rateBlock").hidden) return;
-  const id = S.session.ids[S.session.i]; if (!id) return;
+  const ss = S.session;
+  const id = ss.ids[ss.i]; if (!id) return;
   const guessed = !$("#guessRow").hidden && $("#guessBox").checked;
   S.ratings[id] = rate;
   if (rate === "again") setBook(id, "wrong");
   else if (rate === "half") setBook(id, "half");
   else if (guessed) setBook(id, "guess");
   else delete S.book[id];
-  S.session.rates[id] = rate;
-  S.session.i += 1;
+  ss.rates[id] = rate;
+  ss.i += 1;
+  // 本轮内重排：不会的题隔 3 张再来，模糊的题隔 7 张再来；会只前进，不再插回。
+  if (rate === "again") ss.ids.splice(Math.min(ss.i + 3, ss.ids.length), 0, id);
+  else if (rate === "half") ss.ids.splice(Math.min(ss.i + 7, ss.ids.length), 0, id);
   save(); updateBadges();
-  if (S.session.i >= S.session.ids.length) finishSession(); else renderQuestion();
+  if (ss.i >= ss.ids.length) finishSession(); else renderQuestion();
 }
 
 function isMastered(id) { return S.ratings[id] === "know" && !S.book[id]; }
@@ -1206,13 +1210,15 @@ let bookShown = [];
 
 function finishSession() {
   if (!S.session) return;
-  const active = S.session; const ids = active.ids.slice();
+  const active = S.session;
+  const ids = Array.from(new Set(active.ids));
+  const attempts = active.i;
   let again = 0, half = 0, know = 0;
   ids.forEach(function (id) { const r = active.rates[id] || S.ratings[id]; if (r === "again") again += 1; else if (r === "half") half += 1; else if (r === "know") know += 1; });
   lastGroup = { ids: ids, scope: Object.assign({}, active.scope) };
   S.session = null; save(); updateBadges();
   $("#quizPlaying").hidden = true; $("#quizFinish").hidden = false;
-  $("#finishDesc").textContent = "这一组共 " + ids.length + " 题。下面按你在最后一题的标记统计。";
+  $("#finishDesc").textContent = "这一轮共 " + ids.length + " 道题，作答 " + attempts + " 次" + (attempts > ids.length ? "（其中重来 " + (attempts - ids.length) + " 次）" : "") + "。下面按每题最后一次的标记统计。";
   $("#finAgain").textContent = String(again); $("#finHalf").textContent = String(half); $("#finKnow").textContent = String(know);
   const n = bookCount(); $("#finishBookNote").textContent = n ? "错题本里现在有 " + n + " 题，可以回去重做。" : "错题本是空的。";
   window.scrollTo(0, 0);
@@ -1224,7 +1230,7 @@ function renderBook() {
   const total = Object.keys(S.book).filter(function (id) { return BY.has(id); }).length;
   if (bookFilter !== "all" && counts[bookFilter] === undefined) bookFilter = "all";
   const bf = $("#bookFilter"); bf.replaceChildren();
-  const tabs = [["all", "全部", total], ["wrong", "不会", counts.wrong], ["half", "半懂", counts.half], ["guess", "蒙对", counts.guess]];
+  const tabs = [["all", "全部", total], ["wrong", "不会", counts.wrong], ["half", "模糊", counts.half], ["guess", "蒙对", counts.guess]];
   tabs.forEach(function (t) {
     const b = mk("button"); b.type = "button"; b.setAttribute("aria-pressed", bookFilter === t[0] ? "true" : "false");
     b.append(document.createTextNode(t[1]), mk("span", "cnt", String(t[2])));
@@ -1236,7 +1242,7 @@ function renderBook() {
   if (!ids.length) {
     const box = mk("div", "emptybox"); box.append(mk("div", "emptyicon", "✓"));
     if (!total) {
-      box.append(mk("h3", null, "错题本还是空的"), mk("p", null, "练习时答错、查看答案，或标记「不会」「半懂」的题会自动收进来；标记「会」就会移出。"));
+    box.append(mk("h3", null, "错题本还是空的"), mk("p", null, "练习时答错、查看答案，或标记「不会」「模糊」的题会自动收进来；标记「会」就会移出。"));
       const go = mk("button", "btn btn-primary", "去练习 →"); go.type = "button"; go.addEventListener("click", function () { showView("practice"); }); box.append(go);
     } else {
       box.append(mk("h3", null, "这一类暂时是空的"), mk("p", null, "换一个筛选看看，或者把当前错题再练一遍。"));
